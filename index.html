@@ -21,6 +21,15 @@
     header { text-align: center; margin-bottom: 40px; }
     header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: 0.1em; }
     header p { margin-top: 10px; opacity: 0.8; letter-spacing: 0.15em; }
+    .section-title {
+      width: 100%;
+      max-width: 640px;
+      margin: 36px 0 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      opacity: 0.9;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -50,6 +59,7 @@
     <h1>我的专栏</h1>
     <p>挑选一个进入</p>
   </header>
+
   <main class="grid">
     <a class="card" href="beauty1/">
       <div class="name">美女1</div>
@@ -60,6 +70,20 @@
       <div class="name">美女2</div>
       <div class="desc">随机视频 · 项目二</div>
       <div class="arrow">进入 →</div>
+    </a>
+  </main>
+
+  <h2 class="section-title">小工具</h2>
+  <main class="grid">
+    <a class="card" href="https://fastcopy.jp" target="_blank" rel="noopener noreferrer">
+      <div class="name">FastCopy</div>
+      <div class="desc">高速文件复制 / 同步工具</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://www.voidtools.com/zh-cn/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Everything</div>
+      <div class="desc">本地文件秒速搜索工具</div>
+      <div class="arrow">访问官网 ↗</div>
     </a>
   </main>
 </body>
