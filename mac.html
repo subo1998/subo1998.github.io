@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mac 操作 · SUBO的驿站</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px;
+    }
+    .back { width: 100%; max-width: 1080px; margin-bottom: 18px; }
+    .back a {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .back a:hover { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.6); }
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: 0.1em; }
+    header p { margin-top: 10px; opacity: 0.8; letter-spacing: 0.15em; }
+    .section-title {
+      width: 100%;
+      max-width: 1080px;
+      margin: 36px 0 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      opacity: 0.9;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1080px;
+    }
+    .card {
+      display: block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      padding: 32px 26px;
+      text-decoration: none;
+      color: #fff;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.2); }
+    .card .name { font-size: 1.4rem; font-weight: 700; }
+    .card .desc { margin-top: 8px; font-size: 0.9rem; opacity: 0.75; }
+    .card .arrow { margin-top: 18px; font-size: 0.95rem; opacity: 0.9; }
+    .tip {
+      width: 100%;
+      max-width: 1080px;
+      margin-top: 40px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      opacity: 0.6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="index.html">← 返回首页</a></div>
+
+  <header>
+    <h1>Mac 操作</h1>
+    <p>macOS 软件 · 维护 · 黑苹果</p>
+  </header>
+
+  <h2 class="section-title">常用软件</h2>
+  <main class="grid">
+    <a class="card" href="https://brew.sh/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Homebrew</div>
+      <div class="desc">命令行装软件的第一站</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://iterm2.com/" target="_blank" rel="noopener noreferrer">
+      <div class="name">iTerm2</div>
+      <div class="desc">比自带终端好用的终端</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://iina.io/" target="_blank" rel="noopener noreferrer">
+      <div class="name">IINA</div>
+      <div class="desc">全能视频播放器（开源）</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://www.keka.io/zh-cn/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Keka</div>
+      <div class="desc">解压 / 压缩 7z、rar 等格式</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://rectangleapp.com/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Rectangle</div>
+      <div class="desc">窗口吸附 / 快速分屏（开源）</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://mos.caldis.me/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Mos</div>
+      <div class="desc">让鼠标滚轮顺滑不卡顿</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">
+      <div class="name">VS Code</div>
+      <div class="desc">代码编辑器（含 Intel / Apple 芯片版）</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://etcher.io/" target="_blank" rel="noopener noreferrer">
+      <div class="name">balenaEtcher</div>
+      <div class="desc">镜像写入 U 盘 / SD 卡</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+  </main>
+
+  <h2 class="section-title">系统与维护</h2>
+  <main class="grid">
+    <a class="card" href="https://freemacsoft.net/appcleaner/" target="_blank" rel="noopener noreferrer">
+      <div class="name">AppCleaner</div>
+      <div class="desc">卸载软件并清干净残留</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://github.com/exelban/stats" target="_blank" rel="noopener noreferrer">
+      <div class="name">Stats</div>
+      <div class="desc">菜单栏看 CPU / 内存 / 温度（开源）</div>
+      <div class="arrow">访问仓库 ↗</div>
+    </a>
+    <a class="card" href="https://crystalidea.com/macs-fan-control" target="_blank" rel="noopener noreferrer">
+      <div class="name">Macs Fan Control</div>
+      <div class="desc">手动调节风扇转速、控温</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://www.titanium-software.fr/en/onyx.html" target="_blank" rel="noopener noreferrer">
+      <div class="name">OnyX</div>
+      <div class="desc">系统维护 / 清理 / 重建索引</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://bombich.com/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Carbon Copy Cloner</div>
+      <div class="desc">整盘备份 / 克隆 / 迁移</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://apps.apple.com/app/blackmagic-disk-speed-test/id425264550" target="_blank" rel="noopener noreferrer">
+      <div class="name">Disk Speed Test</div>
+      <div class="desc">测硬盘 / U 盘读写速度（App Store）</div>
+      <div class="arrow">打开 App Store ↗</div>
+    </a>
+  </main>
+
+  <h2 class="section-title">效率增强</h2>
+  <main class="grid">
+    <a class="card" href="https://www.raycast.com/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Raycast</div>
+      <div class="desc">启动器 + 快捷操作，替代 Spotlight</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://alt-tab-macos.netlify.app/" target="_blank" rel="noopener noreferrer">
+      <div class="name">AltTab</div>
+      <div class="desc">像 Windows 一样 Alt+Tab 切窗口</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://maccy.app/" target="_blank" rel="noopener noreferrer">
+      <div class="name">Maccy</div>
+      <div class="desc">剪贴板历史记录（开源）</div>
+      <div class="arrow">访问官网 ↗</div>
+    </a>
+    <a class="card" href="https://github.com/dwarvesf/hidden" target="_blank" rel="noopener noreferrer">
+      <div class="name">Hidden Bar</div>
+      <div class="desc">折叠菜单栏图标，刘海屏必备</div>
+      <div class="arrow">访问仓库 ↗</div>
+    </a>
+  </main>
+
+  <h2 class="section-title">黑苹果相关</h2>
+  <main class="grid">
+    <a class="card" href="https://dortania.github.io/OpenCore-Install-Guide/" target="_blank" rel="noopener noreferrer">
+      <div class="name">OpenCore 指南</div>
+      <div class="desc">Dortania 官方安装教程（英文）</div>
+      <div class="arrow">进入 →</div>
+    </a>
+    <a class="card" href="https://github.com/headkaze/Hackintool" target="_blank" rel="noopener noreferrer">
+      <div class="name">Hackintool</div>
+      <div class="desc">黑苹果补丁 / 驱动配置工具</div>
+      <div class="arrow">访问仓库 ↗</div>
+    </a>
+    <a class="card" href="https://hpglw.com/os/" target="_blank" rel="noopener noreferrer">
+      <div class="name">系统镜像下载</div>
+      <div class="desc">老吴黑苹果</div>
+      <div class="arrow">进入 →</div>
+    </a>
+    <a class="card" href="https://gitee.com/subo123/projects" target="_blank" rel="noopener noreferrer">
+      <div class="name">参考EFI</div>
+      <div class="desc">SUBO经验</div>
+      <div class="arrow">进入 →</div>
+    </a>
+  </main>
+
+  <p class="tip">这一页是新开的，内容先按常用清单铺了一版，想加什么直接说。</p>
+</body>
+</html>
