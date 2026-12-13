@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自学设计 · SUBO的驿站</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background-color: #6a6fc9;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 60px;
+    }
+    /* 固定视口渐变：页面再长也不会被拉伸 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      z-index: -1;
+    }
+    .back { width: 100%; max-width: 1080px; margin-bottom: 18px; }
+    .back a {
+      display: inline-block; font-size: 0.9rem; color: #fff; text-decoration: none;
+      padding: 8px 16px; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px; background: rgba(255,255,255,0.1);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .back a:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.6); }
+    header { text-align: center; margin-bottom: 12px; }
+    header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: 0.1em; }
+    header p { margin-top: 10px; opacity: 0.8; letter-spacing: 0.15em; font-size: 0.9rem; }
+    .section-title {
+      width: 100%; max-width: 1080px; margin: 34px 0 16px;
+      font-size: 1.05rem; font-weight: 700; letter-spacing: 0.1em; opacity: 0.88;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 1080px;
+    }
+    .box {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px;
+      aspect-ratio: 1 / 1;
+      padding: 10px 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 18px;
+      text-decoration: none; color: #fff;
+      backdrop-filter: blur(6px);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .box:hover, .box:focus-visible {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.24);
+      border-color: rgba(255,255,255,0.55);
+      outline: none;
+    }
+    .box .glyph {
+      font-size: 1.05rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 10px 8px; border-radius: 12px;
+      background: rgba(255,255,255,0.16);
+      min-width: 52px; text-align: center;
+    }
+    .box span.name {
+      font-size: 0.74rem; line-height: 1.25; text-align: center;
+      opacity: 0.92; word-break: break-word;
+    }
+    .tip {
+      margin-top: 44px; font-size: 0.78rem; opacity: 0.5;
+      letter-spacing: 0.08em; text-align: center; line-height: 1.8;
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; }
+      .box .glyph { font-size: 0.95rem; min-width: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="index.html">← 返回首页</a></div>
+
+  <header>
+    <h1>自学设计</h1>
+    <p>按软件归类，点方块下载素材或去官网</p>
+  </header>
+
+    <h2 class="section-title">CAD</h2>
+    <div class="grid">
+      <a class="box" href="dl/cad/cad-study.dwg" download="自学cad.dwg" title="自学 CAD 图纸（.dwg，AutoCAD 及其兼容软件可打开）">
+        <span class="glyph">DWG</span>
+        <span class="name">自学 CAD 图纸</span>
+      </a>
+      <a class="box" href="https://www.autodesk.com.cn/products/autocad/overview" target="_blank" rel="noopener noreferrer" title="AutoCAD 官网">
+        <span class="glyph">AC</span>
+        <span class="name">AutoCAD</span>
+      </a>
+      <a class="box" href="https://www.freecad.org/" target="_blank" rel="noopener noreferrer" title="FreeCAD 开源三维 CAD">
+        <span class="glyph">FC</span>
+        <span class="name">FreeCAD</span>
+      </a>
+      <a class="box" href="https://www.librecad.org/" target="_blank" rel="noopener noreferrer" title="LibreCAD 开源二维 CAD">
+        <span class="glyph">LC</span>
+        <span class="name">LibreCAD</span>
+      </a>
+    </div>
+
+  <p class="tip">后面再往下加类别，先把 CAD 这一类开起来<br />
+文件放在 dl/cad 下，点方块直接下载</p>
+</body>
+</html>
