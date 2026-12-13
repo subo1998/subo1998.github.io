@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>娱乐区 · SUBO的驿站</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px;
+    }
+    .back { width: 100%; max-width: 1080px; margin-bottom: 18px; }
+    .back a {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .back a:hover { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.6); }
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: 0.1em; }
+    header p { margin-top: 10px; opacity: 0.8; letter-spacing: 0.15em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 720px;
+    }
+    .card {
+      display: block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      padding: 32px 26px;
+      text-decoration: none;
+      color: #fff;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.2); }
+    .card .name { font-size: 1.4rem; font-weight: 700; }
+    .card .desc { margin-top: 8px; font-size: 0.9rem; opacity: 0.75; }
+    .card .arrow { margin-top: 18px; font-size: 0.95rem; opacity: 0.9; }
+    .tip {
+      margin-top: 40px;
+      font-size: 0.82rem;
+      opacity: 0.55;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="index.html">← 返回首页</a></div>
+
+  <header>
+    <h1>娱乐区</h1>
+    <p>随便挑一个逛逛</p>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="beauty1/" target="_blank" rel="noopener noreferrer">
+      <div class="name">美女1</div>
+      <div class="desc">随机视频 · 项目一</div>
+      <div class="arrow">进入 →</div>
+    </a>
+    <a class="card" href="beauty2/" target="_blank" rel="noopener noreferrer">
+      <div class="name">美女2</div>
+      <div class="desc">随机视频 · 项目二</div>
+      <div class="arrow">进入 →</div>
+    </a>
+  </main>
+
+  <p class="tip">新分区独立成页，以后加项目直接往这里放</p>
+</body>
+</html>
