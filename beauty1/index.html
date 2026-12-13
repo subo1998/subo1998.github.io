@@ -18,7 +18,7 @@
     </section>
 
     <section id="buttons">
-        <button id="home" type="button">返回主页</button>
+        <button id="home" type="button">返回娱乐区</button>
         <button id="switch">连续: 开</button>
         <button id="next">播放下一个</button>
     </section>
@@ -41,7 +41,7 @@
             player.play();
         }
         bind(get('home'), 'click', function () {
-            location.href = '../';
+            location.href = '../entertainment.html';
         });
         bind(get('next'), 'click', randomm);
         bind(player, 'error', function () {
