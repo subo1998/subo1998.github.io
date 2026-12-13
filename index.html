@@ -3,65 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>你好，SUBO!</title>
+  <title>我的专栏</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
         "Noto Sans SC", "Microsoft YaHei", sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       color: #fff;
-      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px;
     }
-
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: 0.1em; }
+    header p { margin-top: 10px; opacity: 0.8; letter-spacing: 0.15em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 640px;
+    }
     .card {
-      text-align: center;
-      padding: 48px 56px;
-      animation: fadeUp 0.9s ease both;
+      display: block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      padding: 32px 26px;
+      text-decoration: none;
+      color: #fff;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 4.5rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      margin-bottom: 16px;
-    }
-
-    p {
-      font-size: clamp(1rem, 3vw, 1.4rem);
-      font-weight: 300;
-      opacity: 0.85;
-      letter-spacing: 0.2em;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+    .card:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.2); }
+    .card .name { font-size: 1.4rem; font-weight: 700; }
+    .card .desc { margin-top: 8px; font-size: 0.9rem; opacity: 0.75; }
+    .card .arrow { margin-top: 18px; font-size: 0.95rem; opacity: 0.9; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>你好，SUBO!</h1>
-    <p>Hello, SUBO!</p>
+  <header>
+    <h1>我的专栏</h1>
+    <p>挑选一个进入</p>
+  </header>
+  <main class="grid">
+    <a class="card" href="beauty1/">
+      <div class="name">美女1</div>
+      <div class="desc">随机视频 · 项目一</div>
+      <div class="arrow">进入 →</div>
+    </a>
+    <a class="card" href="beauty2/">
+      <div class="name">美女2</div>
+      <div class="desc">随机视频 · 项目二</div>
+      <div class="arrow">进入 →</div>
+    </a>
   </main>
 </body>
 </html>
