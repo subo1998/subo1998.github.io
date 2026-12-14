@@ -360,6 +360,14 @@
         <span class="glyph">SP</span>
         <span class="name">sshpass</span>
       </a>
+      <a class="box" href="https://github.com/libimobiledevice/libirecovery" target="_blank" rel="noopener noreferrer" title="恢复模式通信工具 irecovery（libirecovery）">
+        <span class="glyph">IR</span>
+        <span class="name">libirecovery</span>
+      </a>
+      <a class="box" href="https://github.com/axi0mX/ipwndfu" target="_blank" rel="noopener noreferrer" title="checkm8 BootROM 漏洞利用器（ipwndfu / ipwnder）">
+        <span class="glyph">CW</span>
+        <span class="name">ipwndfu</span>
+      </a>
     <button class="box" type="button" data-key="act1247">
       <span class="glyph">47</span>
       <span class="name">12.4.7 重认证绕过</span>
@@ -387,6 +395,10 @@
     <button class="box" type="button" data-key="gude15">
       <span class="glyph">GD</span>
       <span class="name">古德15 激活记录读写</span>
+    </button>
+    <button class="box" type="button" data-key="gudeMenu">
+      <span class="glyph">GM</span>
+      <span class="name">古德15 全自动菜单</span>
     </button>
   </div>
 
@@ -837,6 +849,759 @@ s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
 	ssh root@localhost -oStrictHostKeyChecking=no -p 2222 'mv -f /mnt2/mobile/Media/Downloads/com.apple.commcenter.device_specific_nobackup.plist  /mnt2/wireless/Library/Preferences/'
 	ssh root@localhost -oStrictHostKeyChecking=no -p 2222  'cd /mnt2/containers/Data/System/ && export actfolder=$(find . -iname internal | cut -d "/" -f 2) && mv -v /mnt2/mobile/Media/Downloads/activation_records /mnt2/containers/Data/System/\${actfolder}/Library/activation_records/'
     echo "==>  转移完成..."` },
+  gudeMenu: { title: '古德15 · 全自动 Ramdisk 菜单脚本', code: `# 古德_Ramdisk_SSH 全自动菜单（6s–X / 14 个固件分支 + 开通道 / 提取 / 还原 / 重启）
+# 依赖本机 /Library/guderamdisk 固件目录与 irecovery、ipwnder/a11 工具，命令仅供参考复制
+#!/bin/bash
+alert=\`osascript -e 'display dialog "		🎊 欢迎使用 古德_Ramdisk_SSH 工具 🎊
+ 
+               💡此工具由古德搬运制作_Ramdisk_SSH 💡
+               "buttons {"打开工具","退出"} Default button 1 with title " 古德_Ramdisk_SSH 工具"'\`
+
+function 8.1 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+       cd /Library/guderamdisk/6s-8.1ok/ipwndfu
+
+./ipwnder_macosx -p
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+    irecovery -f /Library/guderamdisk/6s-8.1ok/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/6s-8.1ok/ibss.iPhone8\\,1.img4
+
+ irecovery -f /Library/guderamdisk/6s-8.1ok/ibec.iPhone8\\,1.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/6s-8.1ok/devicetree.iPhone8\\,1.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/6s-8.1ok/ramdisk.iPhone8\\,1.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/6s-8.1ok/kernel.iPhone8\\,1.img4
+  irecovery -c bootx
+
+}
+
+function 8.1-2 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+       cd /Library/guderamdisk/6s-8.1-2/ipwndfu
+
+./ipwnder_macosx -p
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+    irecovery -f /Library/guderamdisk/6s-8.1-2/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/6s-8.1-2/ibss.iPhone8\\,1.img4
+
+ irecovery -f /Library/guderamdisk/6s-8.1-2/ibec.iPhone8\\,1.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/6s-8.1-2/devicetree.iPhone8\\,1.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/6s-8.1-2/ramdisk.iPhone8\\,1.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/6s-8.1-2/kernel.iPhone8\\,1.img4
+  irecovery -c bootx
+
+
+}
+
+function 8.2 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+         cd /Library/guderamdisk/6sp-8.2/ipwndfu
+
+./ipwnder_macosx -p
+     echo "写入文件中。。。。。。。。。。。。。。。。。。"
+    irecovery -f /Library/guderamdisk/6sp-8.2/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/6sp-8.2/ibss.iPhone8\\,2.img4
+
+ irecovery -f /Library/guderamdisk/6sp-8.2/ibec.iPhone8\\,2.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/6sp-8.2/devicetree.iPhone8\\,2.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/6sp-8.2/ramdisk.iPhone8\\,2.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/6sp-8.2/kernel.iPhone8\\,2.img4
+  irecovery -c bootx
+}
+
+function 8.2-1 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+          cd /Library/guderamdisk/6sp-1/ipwndfu
+
+./ipwnder_macosx -p
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+    irecovery -f /Library/guderamdisk/6sp-1/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/6sp-1/ibss.iPhone8\\,2.img4
+
+ irecovery -f /Library/guderamdisk/6sp-1/ibec.iPhone8\\,2.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/6sp-1/devicetree.iPhone8\\,2.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/6sp-1/ramdisk.iPhone8\\,2.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/6sp-1/kernel.iPhone8\\,2.img4
+  irecovery -c bootx
+}
+
+function 9.1 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+          cd /Library/guderamdisk/7-9.1/ipwndfu
+
+./ipwnder_macosx -p
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+    irecovery -f /Library/guderamdisk/7-9.1/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/7-9.1/ibss.iPhone9\\,1.img4
+
+ irecovery -f /Library/guderamdisk/7-9.1/ibec.iPhone9\\,1.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/7-9.1/devicetree.iPhone9\\,1.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/7-9.1/ramdisk.iPhone9\\,1.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/7-9.1/kernel.iPhone9\\,1.img4
+  irecovery -c bootx
+
+}
+function 9.2 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+       cd /Library/guderamdisk/7p-9.2/ipwndfu
+
+./ipwnder_macosx -p
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+
+    irecovery -f /Library/guderamdisk/7p-9.2/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/7p-9.2/ibss.iPhone9\\,2.img4
+
+ irecovery -f /Library/guderamdisk/7p-9.2/ibec.iPhone9\\,2.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/7p-9.2/devicetree.iPhone9\\,2.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/7p-9.2/ramdisk.iPhone9\\,2.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/7p-9.2/kernel.iPhone9\\,2.img4
+  irecovery -c bootx
+}
+function 9.3 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+          cd /Library/guderamdisk/7-9.3/ipwndfu
+
+./ipwnder_macosx -p
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+    irecovery -f /Library/guderamdisk/7-9.3/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/7-9.3/ibss.iPhone9\\,3.img4
+
+ irecovery -f /Library/guderamdisk/7-9.3/ibec.iPhone9\\,3.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/7-9.3/devicetree.iPhone9\\,3.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/7-9.3/ramdisk.iPhone9\\,3.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/7-9.3/kernel.iPhone9\\,3.img4
+  irecovery -c bootx
+
+}
+function 9.4 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+       cd /Library/guderamdisk/7p-9.4/ipwndfu
+
+./ipwnder_macosx -p
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+    irecovery -f /Library/guderamdisk/7p-9.4/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/7p-9.4/ibss.iPhone9\\,4.img4
+
+ irecovery -f /Library/guderamdisk/7p-9.4/ibec.iPhone9\\,4.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/7p-9.4/devicetree.iPhone9\\,4.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/7p-9.4/ramdisk.iPhone9\\,4.img4
+
+irecovery -c ramdisk
+
+
+
+ irecovery -f /Library/guderamdisk/7p-9.4/kernel.iPhone9\\,4.img4
+  irecovery -c bootx
+}
+function 10.1 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+     cd /Library/guderamdisk/8-10.1/a11
+
+./a11 -p
+
+
+./a11 --patch
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+irecovery -f /Library/guderamdisk/8-10.1/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/8-10.1/ibss.iPhone10\\,1.img4
+
+ irecovery -f /Library/guderamdisk/8-10.1/ibec.iPhone10\\,1.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/8-10.1/devicetree.iPhone10\\,1.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/8-10.1/ramdisk.iPhone10\\,1.img4
+
+irecovery -c ramdisk
+
+irecovery -f /Library/guderamdisk/8-10.1/adc.iPhone10\\,1.img4
+
+irecovery -c firmware
+
+
+irecovery -f /Library/guderamdisk/8-10.1/rdtrust.iPhone10\\,1.img4
+
+ irecovery -c firmware
+
+ irecovery -f /Library/guderamdisk/8-10.1/kernel.iPhone10\\,1.img4
+  irecovery -c bootx
+
+}
+function 10.2 {
+
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+      cd /Library/guderamdisk/8p-10.2/a11
+
+./a11 -p
+
+
+./a11 --patch
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+irecovery -f  /Library/guderamdisk/8p-10.2/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/8p-10.2/ibss.iPhone10\\,2.img4
+
+ irecovery -f /Library/guderamdisk/8p-10.2/ibec.iPhone10\\,2.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/8p-10.2/devicetree.iPhone10\\,2.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/8p-10.2/ramdisk.iPhone10\\,2.img4
+
+irecovery -c ramdisk
+
+irecovery -f /Library/guderamdisk/8p-10.2/adc.iPhone10\\,2.img4
+
+irecovery -c firmware
+
+
+irecovery -f /Library/guderamdisk/8p-10.2/rdtrust.iPhone10\\,2.img4
+
+ irecovery -c firmware
+
+ irecovery -f /Library/guderamdisk/8p-10.2/kernel.iPhone10\\,2.img4
+  irecovery -c bootx
+
+}
+function 10.3 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+cd /Library/guderamdisk/x10.3-ok/a11
+
+
+./a11 -p
+
+
+./a11 --patch
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+irecovery -f /Library/guderamdisk/x10.3-ok/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/x10.3-ok/ibss.iPhone10\\,3.img4
+
+
+
+ irecovery -f /Library/guderamdisk/x10.3-ok/ibec.iPhone10\\,3.img4
+
+irecovery -f /Library/guderamdisk/x10.3-ok/ibec.iPhone10\\,3.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ 
+
+irecovery -f /Library/guderamdisk/x10.3-ok/devicetree.iPhone10\\,3.img4
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/x10.3-ok/ramdisk.iPhone10\\,3.img4
+
+  irecovery -c ramdisk
+ irecovery -f /Library/guderamdisk/x10.3-ok/adc.iPhone10\\,3.img4
+
+  irecovery -c firmware
+
+ irecovery -f /Library/guderamdisk/x10.3-ok/rdtrust.iPhone10\\,3.img4
+
+  irecovery -c firmware
+ irecovery -f /Library/guderamdisk/x10.3-ok/kernel.iPhone10\\,3.img4
+ irecovery -c bootx
+
+}
+function 10.4 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+     cd /Library/guderamdisk/8-10.4/a11
+
+./a11 -p
+
+
+./a11 --patch
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+irecovery -f /Library/guderamdisk/8-10.4/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/8-10.4/ibss.iPhone10\\,4.img4
+
+ irecovery -f /Library/guderamdisk/8-10.4/ibec.iPhone10\\,4.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/8-10.4/devicetree.iPhone10\\,4.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/8-10.4/ramdisk.iPhone10\\,4.img4
+
+irecovery -c ramdisk
+
+irecovery -f /Library/guderamdisk/8-10.4/adc.iPhone10\\,1.img4
+
+irecovery -c firmware
+
+
+irecovery -f /Library/guderamdisk/8-10.4/rdtrust.iPhone10\\,4.img4
+
+ irecovery -c firmware
+
+ irecovery -f /Library/guderamdisk/8-10.4/kernel.iPhone10\\,4.img4
+  irecovery -c bootx
+}
+function 10.5 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+      cd /Library/guderamdisk/8p-10.5/a11
+
+./a11 -p
+
+
+./a11 --patch
+
+    echo "写入文件中。。。。。。。。。。。。。。。。。。"
+irecovery -f  /Library/guderamdisk/8p-10.5/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/8p-10.5/ibss.iPhone10\\,2.img4
+
+ irecovery -f /Library/guderamdisk/8p-10.5/ibec.iPhone10\\,2.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/8p-10.5/devicetree.iPhone10\\,2.img4
+
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/8p-10.5/ramdisk.iPhone10\\,2.img4
+
+irecovery -c ramdisk
+
+irecovery -f /Library/guderamdisk/8p-10.5/adc.iPhone10\\,2.img4
+
+irecovery -c firmware
+
+
+irecovery -f /Library/guderamdisk/8p-10.5/rdtrust.iPhone10\\,2.img4
+
+ irecovery -c firmware
+
+ irecovery -f /Library/guderamdisk/8p-10.5/kernel.iPhone10\\,2.img4
+  irecovery -c bootx
+
+}
+function 10.6 {
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+    
+    rm -rf ~/.ssh/known_hosts
+    echo "进入DFU模式进行破解以及移除签名认证。。。。。。。。。。。。。。。。。。"
+cd /Library/guderamdisk/x-10.6/a11
+
+
+./a11 -p
+
+
+./a11 --patch
+
+        echo "写入文件中。。。。。。。。。。。。。。。。。。"
+         irecovery -f /Library/guderamdisk/x-10.6/shsh.shsh
+
+ irecovery -f /Library/guderamdisk/x-10.6/ibss.iPhone10\\,6.img4
+
+ irecovery -f /Library/guderamdisk/x-10.6/ibec.iPhone10\\,6.img4
+
+ irecovery -c go
+ irecovery -c bootx
+
+ irecovery -f /Library/guderamdisk/x-10.6/devicetree.iPhone10\\,6.img4
+  irecovery -c devicetree
+
+ irecovery -f /Library/guderamdisk/x-10.6/ramdisk.iPhone10\\,6.img4
+
+  irecovery -c ramdisk
+ irecovery -f /Library/guderamdisk/x-10.6/adc.iPhone10\\,6.img4
+
+  irecovery -c firmware
+
+ irecovery -f /Library/guderamdisk/x-10.6/rdtrust.iPhone10\\,6.img4
+
+  irecovery -c firmware
+ irecovery -f /Library/guderamdisk/x-10.6/kernel.iPhone10\\,6.img4
+ irecovery -c bootx
+
+}
+function ssh {
+rm -rf ~/.ssh/known_hosts
+echo "=> 开始..."
+
+echo "==> 打开通道..."
+iproxy 2222 44 2> /dev/null &
+
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 mount_party 
+
+echo "==>  mount_party执行完成..."
+}
+function tiqu {
+rm -rf ~/.ssh/known_hosts
+echo "=> 开始..."
+
+sleep 8
+
+echo "==> 打开通道..."
+iproxy 2222 44 2> /dev/null &
+
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 mount_party 
+
+echo "==>  分区挂载读写执行完成..."
+
+echo "==>  开始提取..."
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222  'cd /mnt2/containers/Data/System/ && export actfolder=$(find . -iname internal | cut -d "/" -f 2) && mv -f /mnt2/containers/Data/System/\${actfolder}/Library/activation_records/ /mnt2/mobile/Media/'
+
+sshpass -p alpine scp -rP 2222 root@localhost:/mnt2/wireless/Library/Preferences/com.apple.commcenter.device_specific_nobackup.plist ~/Desktop/古德15ssh工具/激活文件/
+sshpass -p alpine scp -rP 2222 root@localhost:/mnt2/mobile/Media/activation_records ~/Desktop/古德15ssh工具/激活文件/
+sshpass -p alpine scp -rP 2222 root@localhost:/mnt2/mobile/Library/FairPlay/ ~/Desktop/古德15ssh工具/激活文件/
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222  'cd /mnt2/containers/Data/System/ && export actfolder=$(find . -iname internal | cut -d "/" -f 2) && mv -f /mnt2/containers/Data/System/\${actfolder}/Library/activation_records/ /mnt2/mobile/Media/'
+
+sshpass -p alpine scp -rP 2222 root@localhost:/mnt2/wireless/Library/Preferences/com.apple.commcenter.device_specific_nobackup.plist ~/Users/gude/Desktop/古德15ssh工具/激活文件/
+sshpass -p alpine scp -rP 2222 root@localhost:/mnt2/mobile/Media/activation_records ~/Users/gude/Desktop/古德15ssh工具/激活文件/
+sshpass -p alpine scp -rP 2222 root@localhost:/mnt2/mobile/Library/FairPlay/ ~/Users/gude/Desktop/古德15ssh工具/激活文件/
+
+echo "==>  下载完成..."
+}
+function huanyuan {
+rm -rf ~/.ssh/known_hosts
+echo "=> 开始..."
+iproxy 2222 44 2> /dev/null &
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 mount_party
+echo "==>  挂载分区读写执行完成..."
+echo "写入文件中。。。。。。。。。。。。。。。。。。"
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 'mv -f /mnt2/mobile/Media/Downloads/FairPlay/ /mnt2/mobile/Library/FairPlay/ && rm -rf /mnt2/mobile/Media/Downloads/FairPlay/'
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 'mv -f /mnt2/mobile/Media/Downloads/com.apple.commcenter.device_specific_nobackup.plist  /mnt2/wireless/Library/Preferences/'
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 'rm -rf /mnt2/mobile/Library/Logs/'
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 'cd /mnt2/containers/Data/System/ && export actfolder=$(find . -iname internal | cut -d "/" -f 2) && mv -v /mnt2/mobile/Media/Downloads/activation_records /mnt2/containers/Data/System/\${actfolder}/Library/activation_records/'
+
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 'kill 1'
+echo "==>  转移完成..."
+}
+function reboot {
+rm -rf ~/.ssh/known_hosts
+echo "=> 开始..."
+echo "==> 打开通道..."
+iproxy 2222 44 2> /dev/null &
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222
+ mount_party
+sshpass -p alpine ssh -o StrictHostKeyChecking=no root@localhost -p 2222 'rm -rf /mnt2/mobile/Library/FairPlay/'
+echo "==>  修复完成后重新启动..."
+}
+function menu (){
+echo -e "
+
+============================古德_Ramdisk_SSH_菜单===============================
+	
+================================================================================
+		\`echo -e "\\033[35m  1.  6S iPhone8.1\\033[0m"\`   \`echo -e "\\033[35m  2.  6S iPhone8.1-2\\033[0m"\`
+        
+                \`echo -e "\\033[35m  3.  6SP iPhone8.2\\033[0m"\`   \`echo -e "\\033[35m  4.  6SP iPhone8.2-1\\033[0m"\`
+
+		\`echo -e "\\033[35m  5.  7 iPhone9.1\\033[0m"\`	\`echo -e "\\033[35m  6.  7 iPhone9.3\\033[0m"\`
+
+		\`echo -e "\\033[35m  7.  7P iPhone9.2\\033[0m"\`	\`echo -e "\\033[35m  8.  7P iPhone9.4\\033[0m"\`
+
+		\`echo -e "\\033[35m  9.  8 iPhone10.1\\033[0m"\`	\`echo -e "\\033[35m  a.  8 iPhone10.4\\033[0m"\`
+
+		\`echo -e "\\033[35m  b.  8P iPhone10.2\\033[0m"\`	\`echo -e "\\033[35m  c. 8P iPhone10.5\\033[0m"\`
+
+		\`echo -e "\\033[35m  d. X iPhone10.3\\033[0m"\`	\`echo -e "\\033[35m  e. X iPhone10.6\\033[0m"\`
+		
+================================================================================
+	    		      
+		\`echo -e "\\033[35m  k.  开通道\\033[0m"\`		\`echo -e "\\033[35m  x.  修复通知sisv\\033[0m"\`
+	    	
+		\`echo -e "\\033[35m  t.  提取文件\\033[0m"\`		\`echo -e "\\033[35m  h.  还原文件\\033[0m"\`
+"
+echo -e
+ read -p  '请输入相应的功能：' -n 1 option
+ 
+}
+while [ 1 ]
+do
+	
+    menu
+    case $option in
+1)
+clear && printf '\\e[3J'
+8.1
+;;
+2)
+clear && printf '\\e[3J'
+8.1-2
+;;
+3)
+clear && printf '\\e[3J'
+8.2
+;;
+4)
+clear && printf '\\e[3J'
+8.2-1
+;;
+5)
+clear && printf '\\e[3J'
+9.1
+;;
+6)
+clear && printf '\\e[3J'
+9.3
+;;
+7)
+clear && printf '\\e[3J'
+9.2
+;;
+8)
+clear && printf '\\e[3J'
+9.4
+;;
+9)
+clear && printf '\\e[3J'
+10.1
+;;
+a)
+clear && printf '\\e[3J'
+10.4
+;;
+b)
+clear && printf '\\e[3J'
+10.2
+;;
+c)
+clear && printf '\\e[3J'
+10.5
+;;
+d)
+clear && printf '\\e[3J'
+10.3
+;;
+e)
+clear && printf '\\e[3J'
+10.6
+;;
+k)
+clear && printf '\\e[3J'
+ssh
+;;
+x)
+clear && printf '\\e[3J'
+reboot
+;;
+t)
+clear && printf '\\e[3J'
+tiqu
+;;
+h)
+clear && printf '\\e[3J'
+huanyuan
+;;
+esac
+clear && printf '\\e[3J'
+done
+fi
+fi
+if [ "$alert" = "button returned:Exit" ] ;then
+killall Terminal >/dev/null 2>&1
+fi` },
 };
 const mask = document.getElementById('modalMask');
 const titleEl = document.getElementById('modalTitle');
