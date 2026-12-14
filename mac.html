@@ -619,9 +619,13 @@ document.getElementById('modalClose').addEventListener('click', closeScript);
 mask.addEventListener('click', e => { if (e.target === mask) closeScript(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeScript(); });
 
-copyBtn.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(current); }
-  catch (e) { codeEl.select(); document.execCommand('copy'); }
+copyBtn.addEventListener('click', () => {
+  const range = document.createRange();
+  range.selectNodeContents(codeEl);
+  const sel = window.getSelection();
+  sel.removeAllRanges(); sel.addRange(range);
+  try { document.execCommand('copy'); } catch (e) {}
+  if (navigator.clipboard) { navigator.clipboard.writeText(current).catch(() => {}); }
   copyBtn.textContent = '已复制';
   copyBtn.classList.add('done');
   setTimeout(() => { copyBtn.textContent = '复制'; copyBtn.classList.remove('done'); }, 1600);
