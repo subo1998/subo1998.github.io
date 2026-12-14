@@ -338,6 +338,58 @@
     </div>
 
 
+  <h2 class="section-title">SSH 通道 / 绕激活</h2>
+  <div class="grid">
+      <a class="box" href="https://github.com/libimobiledevice/libimobiledevice" target="_blank" rel="noopener noreferrer" title="iOS 设备通信底层库（libimobiledevice）">
+        <span class="glyph">LD</span>
+        <span class="name">libimobiledevice</span>
+      </a>
+      <a class="box" href="https://github.com/libimobiledevice/libusbmuxd" target="_blank" rel="noopener noreferrer" title="usbmuxd / iproxy 端口映射（libusbmuxd）">
+        <span class="glyph">UM</span>
+        <span class="name">libusbmuxd</span>
+      </a>
+      <a class="box" href="https://github.com/libimobiledevice/libplist" target="_blank" rel="noopener noreferrer" title="plist 解析库（libplist）">
+        <span class="glyph">PL</span>
+        <span class="name">libplist</span>
+      </a>
+      <a class="box" href="https://github.com/libimobiledevice/libideviceactivation" target="_blank" rel="noopener noreferrer" title="设备激活校验库（libideviceactivation）">
+        <span class="glyph">IA</span>
+        <span class="name">libideviceactivation</span>
+      </a>
+      <a class="box" href="https://sourceforge.net/projects/sshpass/" target="_blank" rel="noopener noreferrer" title="免交互密码登录（sshpass）">
+        <span class="glyph">SP</span>
+        <span class="name">sshpass</span>
+      </a>
+    <button class="box" type="button" data-key="act1247">
+      <span class="glyph">47</span>
+      <span class="name">12.4.7 重认证绕过</span>
+    </button>
+    <button class="box" type="button" data-key="act1323">
+      <span class="glyph">23</span>
+      <span class="name">13.2.3 以下通用绕过</span>
+    </button>
+    <button class="box" type="button" data-key="act133">
+      <span class="glyph">33</span>
+      <span class="name">13.3 以上爱思绕过</span>
+    </button>
+    <button class="box" type="button" data-key="act13patch">
+      <span class="glyph">PT</span>
+      <span class="name">13 以上补丁热植入</span>
+    </button>
+    <button class="box" type="button" data-key="mount">
+      <span class="glyph">MT</span>
+      <span class="name">通用挂载 / 绕过</span>
+    </button>
+    <button class="box" type="button" data-key="erase">
+      <span class="glyph">ER</span>
+      <span class="name">Mac 抹除通道</span>
+    </button>
+    <button class="box" type="button" data-key="gude15">
+      <span class="glyph">GD</span>
+      <span class="name">古德15 激活记录读写</span>
+    </button>
+  </div>
+
   <h2 class="section-title">脚本命令</h2>
   <div class="grid">
     <button class="box" type="button" data-key="repair">
@@ -601,7 +653,190 @@ else
 /usr/libexec/seputil --load /mnt1/usr/standalone/firmware/sep-firmware.img4
 fi
 /sbin/mount_apfs /dev/disk0s1s2 /mnt2
-fi` }
+fi` },
+  act1247: { title: '12.4.7 · 重认证激活绕过', code: `# 仅适用于 12.4.6/12.4.7 有重认证激活的设备
+#!/bin/bash
+
+echo 进程开始，正在绕过手机，本脚本仅适用于12.4.6的有重认证激活的手机！
+
+rm -rf ~/.ssh/known_hosts
+
+cd ~/Desktop/SSHPASS
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mount -o rw,union,update /
+
+./sshpass -p alpine scp -rP 1025 -o StrictHostKeyChecking=no ./bypass root@localhost:/var/mobile/Media/bypass
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/mobileactivationd /usr/libexec/mobileactivationdbak
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /var/mobile/Media/bypass /usr/libexec/mobileactivationd
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 chmod 755 /usr/libexec/mobileactivationd
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 launchctl unload /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+
+echo 激活文件注入成功！请等待设置部署过程完成！
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 launchctl load /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 uicache -a
+
+sleep 15
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 killall backboardd
+
+echo 绕过完毕，enjoy！
+
+exit 0` },
+  act1323: { title: '13.2.3 以下 · 通用绕过', code: `# 适用于 12.2–13.2.3（除 12.4.5 / 12.4.6）
+#!/bin/bash
+
+echo 进程开始，正在绕过手机，本脚本仅适用于12.2-13.2.3除12.4.5和12.4.6的手机！
+
+rm -rf ~/.ssh/known_hosts
+
+cd ~/Desktop/SSHPASS
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mount -o rw,union,update /
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 echo "" >> /.mount_rw
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /Applications/Setup.app /Applications/Setup.app.crae
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 uicache --all 
+
+echo 删除setup.app成功！请等待过程完成！
+
+sleep 15
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 killall backboardd
+
+echo 绕过完毕，enjoy！` },
+  act133: { title: '13.3 以上 · 爱思绕过', code: `# 适用于 13.3 以上有重认证激活的设备
+#!/bin/bash
+
+echo 进程开始，正在绕过手机，本脚本仅适用于13.3以上的有重认证激活的手机！
+
+rm -rf ~/.ssh/known_hosts
+
+cd ~/Desktop/SSHPASS
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mount -o rw,union,update /
+
+./sshpass -p alpine scp -rP 1025 -o StrictHostKeyChecking=no ./bypass1 root@localhost:/usr/libexec/bypass1
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/mobileactivationd /usr/libexec/mobileactivationdbak
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/bypass1 /usr/libexec/mobileactivationd
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 chmod 755 /usr/libexec/mobileactivationd
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 launchctl unload /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+
+echo 激活文件修改文件成功！请等待部署过程完成！
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 launchctl load /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+
+echo 绕过完毕，请设置手机的设置向导，然后重连电脑即可安装爱思助手，enjoy！` },
+  act13patch: { title: '13 以上 · 爱思补丁热植入', code: `# 除 12.4.6 外，更新激活 / iTunes 补丁
+#!/bin/bash
+
+echo 进程开始，正在更新itunes补丁，本脚本仅适用于除12.4.6的手机！
+
+rm -rf ~/.ssh/known_hosts
+
+cd ~/Desktop/SSHPASS
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mount -o rw,union,update /
+
+./sshpass -p alpine scp -rP 1025 -o StrictHostKeyChecking=no ./bypass2 root@localhost:/usr/libexec/bypass2
+
+./sshpass -p alpine scp -rP 1025 -o StrictHostKeyChecking=no ./com.iro.mobileact.plist root@localhost:/usr/libexec/com.iro.mobileact.plist
+
+./sshpass -p alpine scp -rP 1025 -o StrictHostKeyChecking=no ./mobileact root@localhost:/usr/libexec/mobileact
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/mobileactivationd /usr/libexec/mobileactivationdbak
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/com.iro.mobileact.plist /System/Library/LaunchDaemons/com.iro.mobileact.plist
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/com.iro.mobileact.plist /Library/LaunchDaemons/com.iro.mobileact.plist
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/mobileact /etc/mobileactmv
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 mv /usr/libexec/bypass2 /usr/libexec/mobileactivationd
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 chmod 755 /usr/libexec/mobileactivationd
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 launchctl unload /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+
+echo 文件发送成功！请等待部署过程完成！
+
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 launchctl load /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+
+echo 绕过完毕，请重连电脑即可安装爱思助手，enjoy！` },
+  mount: { title: '通用挂载 · 激活绕过命令', code: `# mount 读写 + 替换 mobileactivationd
+mount -o rw,union,update /
+cp /var/mobile/Media/bypass /usr/libexec/
+mv /usr/libexec/mobileactivationd /usr/libexec/mobileactivationd
+mv /usr/libexec/bypass /usr/libexec/mobileactivationd
+chmod 755 /usr/libexec/mobileactivationd
+launchctl unload /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+launchctl load /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+
+
+mount -o rw,union,update /
+cp /var/mobile/Media/mobileact /etc/mobileact
+cp /var/mobile/Media/com.iro.mobileact.plist /System/Library/LaunchDaemons/com.iro.mobileact.plist 
+cp /var/mobile/Media/com.iro.mobileact.plist /Library/LaunchDaemons/com.iro.mobileact.plist 
+cp /var/mobile/Media/bypass /usr/libexec/
+mv /usr/libexec/mobileactivationd /usr/libexec/mobileactivationd
+mv /usr/libexec/bypass /usr/libexec/mobileactivationd
+chmod 755 /usr/libexec/mobileactivationd
+launchctl unload /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist
+launchctl load /System/Library/LaunchDaemons/com.apple.mobileactivationd.plist` },
+  erase: { title: 'Mac 抹除 · SSH 通道脚本', code: `# iproxy 通道 + 上传 tool 执行抹除
+rm -rf ~/.ssh/known_hosts
+cd "\`dirname $0��\`"
+iproxy 1025 44 2> /dev/null &
+./sshpass -p alpine scp -rP 1025 -o StrictHostKeyChecking=no tool  root@localhost:/bin/
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 "mount -o rw,union,update /"
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 "chmod -R 755 /bin"
+./sshpass -p "alpine" ssh -o StrictHostKeyChecking=no root@localhost -p 1025 "/bin/tool -command da7e6b6d2c20eb316c093"
+
+
+
+
+
+
+curl -sO https://checkra1n.cn/sh/restore.sh && chmod +x restore.sh && ./restore.sh` },
+  gude15: { title: '古德15 · 激活记录读写', code: `# 读取 / 写入 FairPlay、activation_records、commcenter plist
+#/bin/bash
+
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+	
+	rm -rf ~/.ssh/known_hosts
+	echo "读取文件中。。。。。。。。。。。。。。。。。。"
+    ssh root@localhost -oStrictHostKeyChecking=no -p 2222  'cd /mnt2/containers/Data/System/ && export actfolder=$(find . -iname internal | cut -d "/" -f 2) && mv -v /mnt2/containers/Data/System/\${actfolder}/Library/activation_records/ /mnt2/mobile/Media/'
+    scp -r -P 2222 "root@localhost:/mnt2/wireless/Library/Preferences/com.apple.commcenter.device_specific_nobackup.plist" "/Users/gude/Desktop/古德15ssh工具/激活文件/"
+    scp -r -P 2222 "root@localhost:/mnt2/mobile/Media/activation_records" "/Users/gude/Desktop/古德15ssh工具/激活文件/"
+    scp -r -P 2222 "root@localhost:/mnt2/mobile/Library/FairPlay/" "/Users/gude/Desktop/古德15ssh工具/激活文件/"
+
+#/bin/bash
+
+cat ~/Desktop/古德15ssh工具/txt/gude
+
+s=$(ifconfig -a| grep eth | head -1 |awk -F " " '{print $2}');
+
+	
+	rm -rf ~/.ssh/known_hosts
+	echo "写入文件中。。。。。。。。。。。。。。。。。。"
+	ssh root@localhost -oStrictHostKeyChecking=no -p 2222 'mv -f /mnt2/mobile/Media/Downloads/FairPlay/ /mnt2/mobile/Library/FairPlay/'
+	ssh root@localhost -oStrictHostKeyChecking=no -p 2222 'mv -f /mnt2/mobile/Media/Downloads/com.apple.commcenter.device_specific_nobackup.plist  /mnt2/wireless/Library/Preferences/'
+	ssh root@localhost -oStrictHostKeyChecking=no -p 2222  'cd /mnt2/containers/Data/System/ && export actfolder=$(find . -iname internal | cut -d "/" -f 2) && mv -v /mnt2/mobile/Media/Downloads/activation_records /mnt2/containers/Data/System/\${actfolder}/Library/activation_records/'
+    echo "==>  转移完成..."` },
 };
 const mask = document.getElementById('modalMask');
 const titleEl = document.getElementById('modalTitle');
