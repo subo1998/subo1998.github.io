@@ -97,6 +97,36 @@
     .sign-lines { font-size: 0.82rem; line-height: 1.5; }
     .sign-lines b { letter-spacing: 0.06em; }
     .sign-lines i { display: block; font-style: normal; font-size: 0.72rem; opacity: 0.6; }
+  
+    /* 脚本命令弹窗 */
+    .modal-mask {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-mask[hidden] { display: none; }
+    .modal {
+      width: min(640px, 100%); max-height: 80vh; display: flex; flex-direction: column;
+      background: rgba(40,38,60,0.96); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.4);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,0.15);
+      font-weight: 700; letter-spacing: 0.05em;
+    }
+    .modal-close { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; line-height: 1; opacity: 0.8; }
+    .modal-code {
+      margin: 0; padding: 16px 18px; overflow: auto; flex: 1;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.78rem; line-height: 1.6; white-space: pre; color: #e8e8f0;
+    }
+    .modal-foot { padding: 12px 18px; border-top: 1px solid rgba(255,255,255,0.15); text-align: right; }
+    .copy-btn {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 8px 18px; border-radius: 10px; cursor: pointer; font-size: 0.85rem;
+    }
+    .copy-btn.done { background: rgba(80,180,120,0.35); }
+    button.box { font: inherit; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -299,6 +329,27 @@
       </a>
     </div>
 
+
+  <h2 class="section-title">脚本命令</h2>
+  <div class="grid">
+    <button class="box" type="button" data-key="repair">
+      <span class="glyph">修</span>
+      <span class="name">修复已损坏</span>
+    </button>
+    <button class="box" type="button" data-key="deps">
+      <span class="glyph">dep</span>
+      <span class="name">依赖安装脚本</span>
+    </button>
+    <button class="box" type="button" data-key="ntfs">
+      <span class="glyph">NT</span>
+      <span class="name">NTFS 挂载读写</span>
+    </button>
+    <button class="box" type="button" data-key="ssh">
+      <span class="glyph">SSH</span>
+      <span class="name">SSHRamdisk 挂载</span>
+    </button>
+  </div>
+
   <p class="tip">这里只放官网 / 网盘链接，不再挂本机文件<br />
 </p>
 
@@ -308,5 +359,273 @@
           <i>豆包 AI 制作</i>
         </span>
       </footer>
+
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <span id="modalTitle"></span>
+      <button class="modal-close" id="modalClose" type="button">×</button>
+    </div>
+    <pre class="modal-code" id="modalCode"></pre>
+    <div class="modal-foot">
+      <button class="copy-btn" id="copyBtn" type="button">复制</button>
+    </div>
+  </div>
+</div>
+<script>
+const scripts = {
+  repair: { title: '修复已损坏 · 解除隔离', code: `# 解除“App 已损坏，无法打开”提示
+# 把下面路径替换成你要打开的 App（可直接把 App 拖进终端，自动填路径）
+xattr -cr /Applications/xxx.app
+
+# 等价写法：移除隔离属性
+xattr -d com.apple.quarantine /Applications/xxx.app` },
+  deps:   { title: 'dependencies.sh · 依赖安装脚本', code: `#!/usr/bin/env bash
+
+export PATH=/usr/local/bin:$PATH
+which brew > /dev/null
+if [ $? -ne 0 ]; then
+    echo "NO HOMEBREW. Install it from brew.sh"
+    exit
+    return
+fi
+
+echo Sliver needs full access to install the dependencies
+echo Enter your Mac login password:
+sudo -v
+
+sudo rm -rf dependencies
+sudo mkdir dependencies
+cd dependencies
+sudo mkdir libimobiledevice
+cd libimobiledevice
+
+xcode-select --install
+
+echo " "
+echo Install the Command Line Tools if prompted.
+echo If you see an xcode error ignore it.
+echo " "
+echo :::: Dependencies for MacOS Mojave, Catalina, Big Sur, Monterey ::::
+
+echo " "
+echo NOTE: The code scrolls by very fast. Thats normal.
+echo You may see odd errors and warnings. Thats normal.
+echo DO NOT intervene. Let it run until completion.
+echo " "
+
+read -p "Click Enter to Acknowledge and Continue..."
+
+brew install libusb
+brew install libtool
+brew install automake
+brew install curl
+brew reinstall libxml2
+echo 'export PATH="/usr/local/opt/libxml2/bin:$PATH"' >> ~/.zshrc
+export LDFLAGS="-L/usr/local/opt/libxml2/lib"
+export CPPFLAGS="-I/usr/local/opt/libxml2/include"
+export PKG_CONFIG_PATH="/usr/local/opt/libxml2/lib/pkgconfig"
+brew install gnutls
+brew install libgcrypt
+brew install pkg-config
+brew link pkg-config
+
+brew install hudochenkov/sshpass/sshpass
+
+echo "[*]Installing openssl ..."
+brew install openssl
+
+echo "[*]Installing libplist ..."
+brew install libplist
+
+echo "[*]Installing libimobiledevice-glue ..."
+brew install libimobiledevice-glue
+
+echo "[*]Installing libusbmuxd ..."
+brew install libusbmuxd
+
+echo "[*]Installing libimobiledevice ..."
+brew install libimobiledevice
+
+echo "[*]Installing patched libideviceactivation by OliTheRepairDude ... "
+sudo rm -r -f libideviceactivation
+sudo git clone https://github.com/OliTheRepairDude/libideviceactivation.git
+cd libideviceactivation
+sudo ./autogen.sh
+sudo make 
+sudo make clean
+sudo make install
+cd ..
+
+echo "[*]Installing libirecovery ... "
+brew install libirecovery
+
+echo "ALL DONE. Everything should be working now."` },
+  ntfs:   { title: 'ntfs-3g · NTFS 挂载读写', code: `sudo rm -rf /Volumes/SUBO ~/1
+
+sudo mkdir -p "/Volumes/SUBO 1"
+
+sudo umount /dev/disk2s1
+
+sudo ntfs-3g /dev/disk2s1 "/Volumes/SUBO 1" -o local -o allow_other -o auto_xattr
+
+sudo umount "/Volumes/SUBO 1"
+
+# 1. 查看磁盘标识符 (找到类型为 Windows_NTFS 的分区，如 /dev/disk2s1)
+diskutil list
+
+# 2. 卸载系统默认的只读挂载
+sudo umount /dev/disk2s1  # 请替换为您的实际标识符
+
+# 3. 使用 ntfs-3g 重新挂载为读写模式
+sudo mkdir -p "/Volumes/SUBO 1"
+sudo ntfs-3g /dev/disk2s1 "/Volumes/SUBO 1" -o local -o allow_other -o auto_xattr` },
+  ssh:    { title: 'SSHRamdisk · 挂载脚本', code: `version=$(/usr/bin/sw_vers | grep ProductVersion | sed 's/ProductVersion: //')
+major=$(echo "$version" | cut -d. -f1)
+
+if [[ "$major" -gt 16 ]] || [[ "$major" -eq 16 ]]; then
+/sbin/mount_apfs /dev/disk1s1 /mnt1
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s3) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk1s3 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s4) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk1s4 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s5) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk1s5 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s6) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk1s6 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s7) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk1s7 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s3) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk1s3 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s4) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk1s4 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s5) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk1s5 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s6) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk1s6 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk1s7) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk1s7 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ -e /mnt6/active ]]; then
+/usr/libexec/seputil --load /mnt6/$(cat /mnt6/active)/usr/standalone/firmware/sep-firmware.img4
+else
+/usr/libexec/seputil --load /mnt1/usr/standalone/firmware/sep-firmware.img4
+fi
+/sbin/mount_apfs /dev/disk1s2 /mnt2
+
+else
+
+/sbin/mount_apfs /dev/disk0s1s1 /mnt1
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s3) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk0s1s3 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s4) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk0s1s4 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s5) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk0s1s5 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s6) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk0s1s6 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s7) == 'Preboot' ]]; then
+/sbin/mount_apfs /dev/disk0s1s7 /mnt6
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s3) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk0s1s3 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s4) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk0s1s4 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s5) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk0s1s5 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s6) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk0s1s6 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ $(/System/Library/Filesystems/apfs.fs/apfs.util -p /dev/disk0s1s7) == 'xART' ]]; then
+/sbin/mount_apfs /dev/disk0s1s7 /mnt7
+/usr/libexec/seputil --gigalocker-init
+fi
+
+if [[ -e /mnt6/active ]]; then
+/usr/libexec/seputil --load /mnt6/$(cat /mnt6/active)/usr/standalone/firmware/sep-firmware.img4
+else
+/usr/libexec/seputil --load /mnt1/usr/standalone/firmware/sep-firmware.img4
+fi
+/sbin/mount_apfs /dev/disk0s1s2 /mnt2
+fi` }
+};
+const mask = document.getElementById('modalMask');
+const titleEl = document.getElementById('modalTitle');
+const codeEl = document.getElementById('modalCode');
+const copyBtn = document.getElementById('copyBtn');
+let current = '';
+
+function openScript(key) {
+  const s = scripts[key]; if (!s) return;
+  titleEl.textContent = s.title;
+  codeEl.textContent = s.code;
+  current = s.code;
+  copyBtn.textContent = '复制';
+  copyBtn.classList.remove('done');
+  mask.hidden = false;
+}
+function closeScript() { mask.hidden = true; }
+
+document.querySelectorAll('button.box[data-key]').forEach(btn => {
+  btn.addEventListener('click', () => openScript(btn.dataset.key));
+});
+document.getElementById('modalClose').addEventListener('click', closeScript);
+mask.addEventListener('click', e => { if (e.target === mask) closeScript(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeScript(); });
+
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(current); }
+  catch (e) { codeEl.select(); document.execCommand('copy'); }
+  copyBtn.textContent = '已复制';
+  copyBtn.classList.add('done');
+  setTimeout(() => { copyBtn.textContent = '复制'; copyBtn.classList.remove('done'); }, 1600);
+});
+</script>
 </body>
 </html>
